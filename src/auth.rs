@@ -34,7 +34,7 @@ pub fn generate_token(
 
     let mut access = Vec::new();
 
-    if let Some(scope) = &auth_request.scope {
+    for scope in &auth_request.scope {
         let parts: Vec<&str> = scope.split(':').collect();
         if parts.len() >= 3 {
             let resource_type = parts[0]; // "repository"

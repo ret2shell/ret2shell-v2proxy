@@ -184,11 +184,26 @@ pub struct AccessEntry {
     pub actions: Vec<String>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Default)]
 pub struct AuthRequest {
     pub service: Option<String>,
-    pub scope: Option<String>,
+    pub scope: Vec<String>,
     pub account: Option<String>,
+}
+
+impl From<Vec<(String, String)>> for AuthRequest {
+    fn from(params: Vec<(String, String)>) -> Self {
+        let mut request = Self::default();
+        for (key, value) in params {
+            match key.as_str() {
+                "service" => request.service = Some(value),
+                "scope" => request.scope.push(value),
+                "account" => request.account = Some(value),
+                _ => {}
+            }
+        }
+        request
+    }
 }
 
 #[derive(Debug, Serialize)]
